@@ -38,6 +38,27 @@ body>*:not(#goldDustCanvas):not(.gold-ambience){position:relative;z-index:1}
 header{z-index:20!important}.toast{z-index:50!important}.modal{z-index:60!important}
 @media(max-width:700px){.gold-ornament.ingot{left:-15px;top:31%;opacity:.13}.gold-ornament.diamond{right:-12px;top:73%;opacity:.16}.gold-ornament.smallgem{left:4%;top:87%;opacity:.1}}
 @media(prefers-reduced-motion:reduce){.gold-ornament{transition:none}}
+
+/* Mobile viewport correction: remove side ornaments and keep luxury frames locked to screen */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+img,svg,canvas{max-width:100%}
+@media(max-width:700px){
+ .gold-ambience{display:none!important}
+ #goldDustCanvas{opacity:.42}
+ .wrap,.chart-first,.market-showcase{width:calc(100% - 24px);max-width:100%;margin-left:auto;margin-right:auto}
+ .chart-first,.market-showcase{padding:14px;border-radius:12px;box-shadow:0 0 0 2px #241d11,0 0 0 3px #8c6b31,inset 0 2px 2px #fff2c055}
+ .market-showcase:before,.chart-first:before{inset:5px;border-radius:9px}
+ .market-table{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+ .market-list,.showcase-side{min-width:0;width:100%}
+ .market-row{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.45fr);gap:5px}
+ .market-name,.market-value,.market-unit{min-width:0;overflow-wrap:anywhere}
+ .chart-svg{width:100%;max-width:100%}
+ .nav{width:calc(100% - 24px);gap:8px}
+ .hero{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);}
+ .price-grid,.products,.tools,.why{min-width:0}
+ .price-card,.box,.product{min-width:0}
+}
 </style>
 </head>
 <body>
