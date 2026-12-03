@@ -115,42 +115,46 @@ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
 const toast=document.getElementById('toast');function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000);}
 document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show');});
 document.getElementById('updated').textContent='در انتظار دریافت داده';
-const MARKET_API='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json';
+const MARKET_SOURCES=[
+ {name:'NerkhAra',url:'https://nerkhara.com/api/v1/latest.json',map:{gold18:'gold-18k',gold24:'gold-24k',mesghal:'gold-mesghal',usd:'usd',emami:'coin-emami',quarter:'coin-quarter'},shape:'nerkhara'},
+ {name:'Iran Market Data',url:'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json',map:{gold18:'GOLD_18K_IRR',gold24:'GOLD_24K_IRR',mesghal:'GOLD_MESGHAL_IRR',usd:'USD_IRR_FREE',emami:'COIN_EMAMI_IRR',quarter:'COIN_QUARTER_IRR'},shape:'iran'}
+];
 async function loadMarketPrices(){
- const status=document.getElementById('apiStatus');
- try{
-  const response=await fetch(MARKET_API,{cache:'no-store'});
-  if(!response.ok) throw new Error('HTTP '+response.status);
-  const payload=await response.json();
-  const groups=payload?.data?.categories||{};
-  const all=Object.values(groups).flat();
-  const bySymbol=s=>all.find(x=>x.symbol===s);
-  const g18=bySymbol('GOLD_18K_IRR'),g24=bySymbol('GOLD_24K_IRR'),mesghal=bySymbol('GOLD_MESGHAL_IRR'),usd=bySymbol('USD_IRR_FREE'),emami=bySymbol('COIN_EMAMI_IRR'),quarter=bySymbol('COIN_QUARTER_IRR');
-  if(!g18||!g18.price) throw new Error('قیمت طلای ۱۸ عیار در پاسخ API پیدا نشد');
-  const paint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};
-  rate18=Number(g18.price);
-  paint('goldPrice',g18);paint('gold24',g24);paint('mesghal',mesghal);paint('usdPrice',usd);
-  const boardPaint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};
-  document.getElementById('chartCurrent').innerHTML=fmt(g18.price)+' <small style="font-size:12px">تومان</small>';boardPaint('board18',g18);boardPaint('board24',g24);boardPaint('boardMesghal',mesghal);boardPaint('boardUsd',usd);boardPaint('boardEmami',emami);boardPaint('boardQuarter',quarter);
-  const boardChange=(id,item)=>{if(item){const c=Number(item.change_pct||0);const el=document.getElementById(id);el.textContent=(c>0?'▲ ':c<0?'▼ ':'• ')+Math.abs(c).toLocaleString('fa-IR')+'٪';el.style.color=c>0?'var(--green)':c<0?'var(--red)':'var(--muted)';}};
-  boardChange('board18change',g18);boardChange('board24change',g24);boardChange('boardMesghalchange',mesghal);boardChange('boardUsdchange',usd);boardChange('boardEmamichange',emami);boardChange('boardQuarterchange',quarter);
-  const change=Number(g18.change_pct||0);
-  document.getElementById('updated').textContent=g18.timestamp_jalali||g18.timestamp_tehran||'زمان نامشخص';
-  const stale=!!g18.stale;
-  status.textContent=stale?'هشدار: داده طلای ۱۸ عیار قدیمی است؛ با احتیاط نمایش داده می‌شود.':'اتصال برقرار است · داده دریافتی از API';
-  status.style.color=stale?'#e6b16b':'var(--green)';
-  document.getElementById('goldPrice').nextElementSibling.textContent=(change>0?'▲ ':change<0?'▼ ':'• ')+Math.abs(change).toLocaleString('fa-IR')+'٪ تغییر';
-  document.getElementById('goldPrice').nextElementSibling.style.color=change>0?'var(--green)':change<0?'var(--red)':'var(--muted)';
-  if(usd){const u=Number(usd.change_pct||0);document.getElementById('usdChange').textContent=(u>0?'▲ ':u<0?'▼ ':'• ')+Math.abs(u).toLocaleString('fa-IR')+'٪ تغییر';}
-  calculate();
- }catch(error){
-  status.textContent='دریافت قیمت ناموفق بود؛ اتصال اینترنت یا منبع داده را بررسی کنید.';
-  status.style.color='var(--red)';
-  console.error('AETERNIX market API:',error);
+ const status=document.getElementById('apiStatus');let lastError=null;
+ for(const source of MARKET_SOURCES){
+  try{
+   const response=await fetch(source.url,{cache:'no-store'});
+   if(!response.ok)throw new Error(source.name+' HTTP '+response.status);
+   const payload=await response.json();let records=[];
+   if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
+   else records=Object.values(payload?.data?.categories||{}).flat();
+   const findRate=id=>records.find(x=>(source.shape==='nerkhara'?x.id:x.symbol)===id);
+   const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
+   const g18=rates.gold18;
+   if(!g18||!Number.isFinite(Number(g18.price))||Number(g18.price)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
+   const pct=item=>Number(item?.change_pct||0);
+   const stamp=source.shape==='nerkhara'?(g18.updated_utc||payload.generated_utc):(g18.timestamp_jalali||g18.timestamp_tehran||payload?.data?.generated_at_jalali);
+   rate18=Number(g18.price);
+   const paint=(id,item)=>{if(item&&Number.isFinite(Number(item.price))&&Number(item.price)>0)document.getElementById(id).textContent=fmt(item.price);};
+   paint('goldPrice',rates.gold18);paint('gold24',rates.gold24);paint('mesghal',rates.mesghal);paint('usdPrice',rates.usd);
+   document.getElementById('chartCurrent').innerHTML=fmt(g18.price)+' <small style="font-size:12px">تومان</small>';
+   paint('board18',rates.gold18);paint('board24',rates.gold24);paint('boardMesghal',rates.mesghal);paint('boardUsd',rates.usd);paint('boardEmami',rates.emami);paint('boardQuarter',rates.quarter);
+   const boardChange=(id,item)=>{if(item){const n=pct(item),el=document.getElementById(id);el.textContent=(n>0?'▲ ':n<0?'▼ ':'• ')+Math.abs(n).toLocaleString('fa-IR')+'٪';el.style.color=n>0?'var(--green)':n<0?'var(--red)':'var(--muted)';}};
+   boardChange('board18change',rates.gold18);boardChange('board24change',rates.gold24);boardChange('boardMesghalchange',rates.mesghal);boardChange('boardUsdchange',rates.usd);boardChange('boardEmamichange',rates.emami);boardChange('boardQuarterchange',rates.quarter);
+   const change=pct(g18);document.getElementById('updated').textContent=stamp||'زمان دریافت در منبع درج نشده';
+   const stale=!!g18.stale;
+   status.textContent=(stale?'هشدار: داده منبع قدیمی است · ':'اتصال برقرار است · ')+source.name+' · نرخ‌ها ممکن است با تأخیر باشند';
+   status.style.color=stale?'#e6b16b':'var(--green)';
+   document.getElementById('goldPrice').nextElementSibling.textContent=(change>0?'▲ ':change<0?'▼ ':'• ')+Math.abs(change).toLocaleString('fa-IR')+'٪ تغییر';
+   document.getElementById('goldPrice').nextElementSibling.style.color=change>0?'var(--green)':change<0?'var(--red)':'var(--muted)';
+   if(rates.usd){const u=pct(rates.usd);document.getElementById('usdChange').textContent=(u>0?'▲ ':u<0?'▼ ':'• ')+Math.abs(u).toLocaleString('fa-IR')+'٪ تغییر';}
+   calculate();return;
+  }catch(error){lastError=error;console.warn('AETERNIX price provider failed:',source.name,error);}
  }
+ status.textContent='هر دو منبع قیمت پاسخ ندادند؛ اتصال را بررسی کنید.';
+ status.style.color='var(--red)';console.error('AETERNIX market API failure:',lastError);
 }
-loadMarketPrices();
-setInterval(loadMarketPrices,5*60*1000);
+loadMarketPrices();setInterval(loadMarketPrices,5*60*1000);
 
 /* Gentle scroll-linked parallax and twinkling gold dust */
 (()=>{const canvas=document.getElementById('goldDustCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],scrollY=window.scrollY||0;
