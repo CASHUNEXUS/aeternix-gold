@@ -18,11 +18,11 @@
 <main>
 <section class="wrap hero"><div><div class="eyebrow">ELEGANCE • TRUST • VALUE</div><h1>درخششِ ماندگار،<br><span>انتخابی برای همیشه</span></h1><p>زیبایی طلا را در تجربه‌ای مدرن کشف کنید؛ از بررسی قیمت‌ها و محاسبه هوشمند گرفته تا تماشای مجموعه‌ای منتخب از زیورآلات.</p><div class="hero-cta"><a class="btn" href="#collection">کشف کلکسیون</a><a class="btn ghost" href="#calculator">محاسبه قیمت طلا</a></div><div class="hero-note">طراحی مفهومی فروشگاه آنلاین طلا و جواهر • ساخته‌شده توسط AETERNIX</div></div>
 <div class="hero-art"><div class="halo"></div><div class="gem"><svg viewBox="0 0 220 270" fill="none"><path d="M110 8 190 72 176 190 110 260 44 190 30 72Z" stroke="#E8CA80" stroke-width="2"/><path d="m30 72 80 20 80-20M44 190l66-98 66 98M110 8v84m0 168V92M30 72l80 188 80-188M190 72 44 190m132 0L30 72" stroke="#D8B568" stroke-width="1.5"/><path d="m110 8 80 64-80 20-80-20Z" fill="#D8B568" fill-opacity=".12"/><path d="m30 72 80 20 66 98-66 70-66-70Z" fill="#D8B568" fill-opacity=".08"/><circle cx="110" cy="92" r="5" fill="#F3DDA0"/></svg></div><div class="art-caption">CRAFTED TO SHINE</div></div></section>
-<section class="section wrap" id="prices"><div class="section-head"><div><div class="eyebrow">MARKET OVERVIEW</div><h2>نبض بازار</h2></div><p>نمایش آزمایشی برای پیش‌نمایش رابط کاربری</p></div><div class="price-grid">
+<section class="section wrap" id="prices"><div class="section-head"><div><div class="eyebrow">MARKET OVERVIEW</div><h2>نبض بازار</h2></div><p>داده بازار از منبع عمومی؛ زمان و وضعیت در پایین نمایش داده می‌شود</p></div><div class="price-grid">
 <div class="price-card"><small>طلای ۱۸ عیار · هر گرم</small><strong id="goldPrice">۴,۸۵۰,۰۰۰</strong><span>▲ ۰٫۸٪ امروز</span><div class="unit">تومان</div></div>
 <div class="price-card"><small>طلای ۲۴ عیار · هر گرم</small><strong id="gold24">۶,۴۶۶,۰۰۰</strong><span>▲ ۰٫۶٪ امروز</span><div class="unit">تومان</div></div>
 <div class="price-card"><small>مثقال طلا</small><strong id="mesghal">۲۱,۰۰۰,۰۰۰</strong><span>▲ ۰٫۴٪ امروز</span><div class="unit">تومان</div></div>
-<div class="price-card"><small>انس جهانی طلا</small><strong id="ounce">۲,۶۵۰</strong><span>▲ ۰٫۲٪ امروز</span><div class="unit">دلار</div></div></div><div class="marketbar"><span>آخرین بروزرسانی نمایشی: <b id="updated">همین لحظه</b></span><span>برای نمایش قیمت واقعی، اتصال API معتبر لازم است.</span></div></section>
+<div class="price-card"><small>دلار آزاد · هر واحد</small><strong id="usdPrice">—</strong><span id="usdChange">در انتظار داده بازار</span><div class="unit">تومان</div></div></div><div class="marketbar"><span>آخرین بروزرسانی نمایشی: <b id="updated">همین لحظه</b></span><span id="apiStatus">در حال اتصال به منبع قیمت…</span> <a href="https://iran-market.github.io/" target="_blank" rel="noopener" style="color:var(--gold2)">منبع داده: Iran Market Data</a></div></section>
 <section class="section wrap" id="calculator"><div class="section-head"><div><div class="eyebrow">SMART GOLD TOOLS</div><h2>ماشین‌حساب هوشمند طلا</h2></div><p>برآورد سریع قیمت بر اساس نرخ نمونه</p></div><div class="tools"><div class="box"><h3>محاسبه قیمت طلا</h3><p class="sub">وزن و اجرت را وارد کنید تا برآورد نمایش داده شود.</p><div class="formrow"><div class="field"><label for="weight">وزن (گرم)</label><input id="weight" type="number" min="0" step=".01" value="5"></div><div class="field"><label for="karat">عیار</label><select id="karat"><option value="18">۱۸ عیار</option><option value="24">۲۴ عیار</option></select></div></div><div class="formrow"><div class="field"><label for="wage">اجرت ساخت (درصد)</label><input id="wage" type="number" min="0" value="7"></div><div class="field"><label for="profit">سود فروشنده (درصد)</label><input id="profit" type="number" min="0" value="7"></div></div><div class="field"><label for="tax">مالیات (درصد نمونه)</label><input id="tax" type="number" min="0" value="10"></div><button class="btn" id="calculate">محاسبه قیمت</button><div class="result"><small>قیمت تخمینی نهایی</small><strong id="total">— تومان</strong><small id="breakdown">با نرخ آزمایشی هر گرم</small></div></div>
 <div class="box"><h3>تبدیل وزن و عیار</h3><p class="sub">معادل طلای خالص را بر اساس وزن و عیار محاسبه کنید.</p><div class="field"><label for="convertWeight">وزن طلا (گرم)</label><input id="convertWeight" type="number" min="0" step=".01" value="10"></div><div class="field"><label for="fromKarat">عیار فعلی</label><select id="fromKarat"><option value="18">۱۸ عیار</option><option value="21">۲۱ عیار</option><option value="22">۲۲ عیار</option><option value="24">۲۴ عیار</option></select></div><div class="result"><small>وزن طلای خالص معادل</small><strong id="pure">۷٫۵۰۰ گرم</strong><small>بر مبنای عیار ۲۴</small></div><p class="sub" style="margin-top:14px">این ابزار صرفاً جهت نمایش قابلیت‌های نمونه‌کار است و جایگزین فاکتور رسمی طلافروشی نیست.</p></div></div></section>
 <section class="section wrap" id="collection"><div class="section-head"><div><div class="eyebrow">THE SIGNATURE COLLECTION</div><h2>منتخبِ درخشش</h2></div><input class="search" id="productSearch" placeholder="جستجو در محصولات…"></div><div class="filters"><button class="filter active" data-filter="all">همه محصولات</button><button class="filter" data-filter="ring">انگشتر</button><button class="filter" data-filter="necklace">گردنبند</button><button class="filter" data-filter="bracelet">دستبند</button></div><div class="products" id="productGrid">
@@ -40,7 +40,7 @@
 <div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-card"><button class="close" id="closeModal">×</button><h3>طراحی فروشگاه اختصاصی</h3><p style="color:#aaa;font-size:13px">برای دریافت نسخه اختصاصی فروشگاه آنلاین طلا و جواهر، با تیم AETERNIX در ارتباط باشید.</p><a class="btn" href="https://github.com/CASHUNEXUS/aeternix-gold" target="_blank" rel="noopener">مشاهده پروژه در گیت‌هاب</a></div></div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('fa-IR');
-const rate18=4850000;
+let rate18=0;
 function calculate(){const w=Math.max(0,Number(document.getElementById('weight').value)||0),k=Number(document.getElementById('karat').value),wage=Math.max(0,Number(document.getElementById('wage').value)||0),profit=Math.max(0,Number(document.getElementById('profit').value)||0),tax=Math.max(0,Number(document.getElementById('tax').value)||0);const base=w*rate18*(k/18),making=base*wage/100,profitVal=(base+making)*profit/100,taxVal=(making+profitVal)*tax/100,total=base+making+profitVal+taxVal;document.getElementById('total').textContent=fmt(total)+' تومان';document.getElementById('breakdown').textContent='اصل طلا '+fmt(base)+' + اجرت، سود و مالیات نمونه';}
 document.getElementById('calculate').addEventListener('click',calculate);calculate();
 function convert(){const w=Math.max(0,Number(document.getElementById('convertWeight').value)||0),k=Number(document.getElementById('fromKarat').value);document.getElementById('pure').textContent=(w*k/24).toLocaleString('fa-IR',{maximumFractionDigits:3})+' گرم';}
@@ -49,6 +49,38 @@ let active='all';function filterProducts(){const q=document.getElementById('prod
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;filterProducts();}));document.getElementById('productSearch').addEventListener('input',filterProducts);document.getElementById('searchJump').addEventListener('click',()=>{document.getElementById('collection').scrollIntoView();document.getElementById('productSearch').focus();});
 const toast=document.getElementById('toast');function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000);}
 document.getElementById('contactBtn').addEventListener('click',()=>document.getElementById('modal').classList.add('show'));document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show');});
-document.getElementById('updated').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+document.getElementById('updated').textContent='در انتظار دریافت داده';
+const MARKET_API='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json';
+async function loadMarketPrices(){
+ const status=document.getElementById('apiStatus');
+ try{
+  const response=await fetch(MARKET_API,{cache:'no-store'});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  const groups=payload?.data?.categories||{};
+  const all=Object.values(groups).flat();
+  const bySymbol=s=>all.find(x=>x.symbol===s);
+  const g18=bySymbol('GOLD_18K_IRR'),g24=bySymbol('GOLD_24K_IRR'),mesghal=bySymbol('GOLD_MESGHAL_IRR'),usd=bySymbol('USD_IRR_FREE');
+  if(!g18||!g18.price) throw new Error('قیمت طلای ۱۸ عیار در پاسخ API پیدا نشد');
+  const paint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};
+  rate18=Number(g18.price);
+  paint('goldPrice',g18);paint('gold24',g24);paint('mesghal',mesghal);paint('usdPrice',usd);
+  const change=Number(g18.change_pct||0);
+  document.getElementById('updated').textContent=g18.timestamp_jalali||g18.timestamp_tehran||'زمان نامشخص';
+  const stale=!!g18.stale;
+  status.textContent=stale?'هشدار: داده طلای ۱۸ عیار قدیمی است؛ با احتیاط نمایش داده می‌شود.':'اتصال برقرار است · داده دریافتی از API';
+  status.style.color=stale?'#e6b16b':'var(--green)';
+  document.getElementById('goldPrice').nextElementSibling.textContent=(change>0?'▲ ':change<0?'▼ ':'• ')+Math.abs(change).toLocaleString('fa-IR')+'٪ تغییر';
+  document.getElementById('goldPrice').nextElementSibling.style.color=change>0?'var(--green)':change<0?'var(--red)':'var(--muted)';
+  if(usd){const u=Number(usd.change_pct||0);document.getElementById('usdChange').textContent=(u>0?'▲ ':u<0?'▼ ':'• ')+Math.abs(u).toLocaleString('fa-IR')+'٪ تغییر';}
+  calculate();
+ }catch(error){
+  status.textContent='دریافت قیمت ناموفق بود؛ اتصال اینترنت یا منبع داده را بررسی کنید.';
+  status.style.color='var(--red)';
+  console.error('AETERNIX market API:',error);
+ }
+}
+loadMarketPrices();
+setInterval(loadMarketPrices,5*60*1000);
 </script>
 </body></html>
