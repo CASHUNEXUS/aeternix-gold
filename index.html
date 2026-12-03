@@ -59,6 +59,16 @@ img,svg,canvas{max-width:100%}
  .price-grid,.products,.tools,.why{min-width:0}
  .price-card,.box,.product{min-width:0}
 }
+
+/* Keep premium ornaments visible on mobile without creating horizontal gutters */
+.gold-ambience{z-index:5!important}
+.gold-ornament{pointer-events:none}
+@media(max-width:700px){
+ .gold-ambience{display:block!important;overflow:hidden}
+ .gold-ornament.ingot{width:62px;left:auto;right:5px;top:125px;opacity:.22}
+ .gold-ornament.diamond{width:58px;right:5px;top:460px;opacity:.24}
+ .gold-ornament.smallgem{width:32px;left:6px;top:690px;opacity:.17}
+}
 </style>
 </head>
 <body>
@@ -119,7 +129,11 @@ async function loadMarketPrices(){
   if(!g18||!g18.price) throw new Error('قیمت طلای ۱۸ عیار در پاسخ API پیدا نشد');
   const paint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};
   rate18=Number(g18.price);
-  paint('goldPrice',g18);paint('gold24',g24);paint('mesghal',mesghal);paint('usdPrice',usd);\n  const boardPaint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};\n  document.getElementById('chartCurrent').innerHTML=fmt(g18.price)+' <small style="font-size:12px">تومان</small>';boardPaint('board18',g18);boardPaint('board24',g24);boardPaint('boardMesghal',mesghal);boardPaint('boardUsd',usd);boardPaint('boardEmami',emami);boardPaint('boardQuarter',quarter);\n  const boardChange=(id,item)=>{if(item){const c=Number(item.change_pct||0);const el=document.getElementById(id);el.textContent=(c>0?'▲ ':c<0?'▼ ':'• ')+Math.abs(c).toLocaleString('fa-IR')+'٪';el.style.color=c>0?'var(--green)':c<0?'var(--red)':'var(--muted)';}};\n  boardChange('board18change',g18);boardChange('board24change',g24);boardChange('boardMesghalchange',mesghal);boardChange('boardUsdchange',usd);boardChange('boardEmamichange',emami);boardChange('boardQuarterchange',quarter);
+  paint('goldPrice',g18);paint('gold24',g24);paint('mesghal',mesghal);paint('usdPrice',usd);
+  const boardPaint=(id,item)=>{if(item&&Number.isFinite(Number(item.price)))document.getElementById(id).textContent=fmt(item.price);};
+  document.getElementById('chartCurrent').innerHTML=fmt(g18.price)+' <small style="font-size:12px">تومان</small>';boardPaint('board18',g18);boardPaint('board24',g24);boardPaint('boardMesghal',mesghal);boardPaint('boardUsd',usd);boardPaint('boardEmami',emami);boardPaint('boardQuarter',quarter);
+  const boardChange=(id,item)=>{if(item){const c=Number(item.change_pct||0);const el=document.getElementById(id);el.textContent=(c>0?'▲ ':c<0?'▼ ':'• ')+Math.abs(c).toLocaleString('fa-IR')+'٪';el.style.color=c>0?'var(--green)':c<0?'var(--red)':'var(--muted)';}};
+  boardChange('board18change',g18);boardChange('board24change',g24);boardChange('boardMesghalchange',mesghal);boardChange('boardUsdchange',usd);boardChange('boardEmamichange',emami);boardChange('boardQuarterchange',quarter);
   const change=Number(g18.change_pct||0);
   document.getElementById('updated').textContent=g18.timestamp_jalali||g18.timestamp_tehran||'زمان نامشخص';
   const stale=!!g18.stale;
