@@ -116,6 +116,7 @@ const toast=document.getElementById('toast');function showToast(t){toast.textCon
 document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show');});
 document.getElementById('updated').textContent='در انتظار دریافت داده';
 const MARKET_SOURCES=[
+ {name:'TGJU',url:'https://call3.tgju.org/ajax.json?rev=sS6c6AGKSb5ba24j7ZZmhqj6ohg1z5qoIzCKE9nfC6jLfPOLLHFN7n27Po5J',map:{gold18:'geram18',gold24:'geram24',mesghal:'mesghal',usd:'price_dollar_rl',emami:'sekee',quarter:'nim'},shape:'tgju'},
  {name:'NerkhAra',url:'https://nerkhara.com/api/v1/latest.json',map:{gold18:'gold-18k',gold24:'gold-24k',mesghal:'gold-mesghal',usd:'usd',emami:'coin-emami',quarter:'coin-quarter'},shape:'nerkhara'},
  {name:'Iran Market Data',url:'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json',map:{gold18:'GOLD_18K_IRR',gold24:'GOLD_24K_IRR',mesghal:'GOLD_MESGHAL_IRR',usd:'USD_IRR_FREE',emami:'COIN_EMAMI_IRR',quarter:'COIN_QUARTER_IRR'},shape:'iran'}
 ];
@@ -126,9 +127,12 @@ async function loadMarketPrices(){
    const response=await fetch(source.url,{cache:'no-store'});
    if(!response.ok)throw new Error(source.name+' HTTP '+response.status);
    const payload=await response.json();let records=[];
-   if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
+   if(source.shape==='tgju'){
+    const current=payload?.current||{};
+    records=Object.entries(current).map(([key,v])=>({id:key,price:Number(v?.p)/10,change_pct:Number(v?.dp??0),updated_utc:v?.dt||payload?.date||'',stale:false}));
+   }else if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
    else records=Object.values(payload?.data?.categories||{}).flat();
-   const findRate=id=>records.find(x=>(source.shape==='nerkhara'?x.id:x.symbol)===id);
+   const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
    const g18=rates.gold18;
    if(!g18||!Number.isFinite(Number(g18.price))||Number(g18.price)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
