@@ -311,9 +311,12 @@ const toast=document.getElementById('toast');function showToast(t){toast.textCon
 document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show');});
 document.getElementById('updated').textContent='در انتظار دریافت داده';
 const MARKET_SOURCES=[
- {name:'TGJU',url:'https://call3.tgju.org/ajax.json?rev=sS6c6AGKSb5ba24j7ZZmhqj6ohg1z5qoIzCKE9nfC6jLfPOLLHFN7n27Po5J',map:{gold18:'geram18',gold24:'geram24',mesghal:'mesghal',usd:'price_dollar_rl',emami:'sekee',quarter:'nim'},shape:'tgju'},
+ /* Primary: NerkhAra public browser-ready API (CORS, no key, refreshes about every 10 min) */
  {name:'NerkhAra',url:'https://nerkhara.com/api/v1/latest.json',map:{gold18:'gold-18k',gold24:'gold-24k',mesghal:'gold-mesghal',usd:'usd',emami:'coin-emami',quarter:'coin-quarter'},shape:'nerkhara'},
- {name:'Iran Market Data',url:'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json',map:{gold18:'GOLD_18K_IRR',gold24:'GOLD_24K_IRR',mesghal:'GOLD_MESGHAL_IRR',usd:'USD_IRR_FREE',emami:'COIN_EMAMI_IRR',quarter:'COIN_QUARTER_IRR'},shape:'iran'}
+ /* Backup: Iran Market Data public JSON */
+ {name:'Iran Market Data',url:'https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json',map:{gold18:'GOLD_18K_IRR',gold24:'GOLD_24K_IRR',mesghal:'GOLD_MESGHAL_IRR',usd:'USD_IRR_FREE',emami:'COIN_EMAMI_IRR',quarter:'COIN_QUARTER_IRR'},shape:'iran'},
+ /* Last fallback: TGJU source; browser CORS may be restricted */
+ {name:'TGJU',url:'https://call3.tgju.org/ajax.json?rev=sS6c6AGKSb5ba24j7ZZmhqj6ohg1z5qoIzCKE9nfC6jLfPOLLHFN7n27Po5J',map:{gold18:'geram18',gold24:'geram24',mesghal:'mesghal',usd:'price_dollar_rl',emami:'sekee',quarter:'nim'},shape:'tgju'}
 ];
 async function loadMarketPrices(){
  const status=document.getElementById('apiStatus');let lastError=null;
@@ -326,7 +329,7 @@ async function loadMarketPrices(){
     const current=payload?.current||{};
     records=Object.entries(current).map(([key,v])=>({id:key,price:Number(String(v?.p??'').replace(/,/g,''))/10,change_pct:Number(v?.dp??0),updated_utc:v?.dt||payload?.date||'',stale:false}));
    }else if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
-   else records=Object.values(payload?.data?.categories||{}).flat();
+   else records=Array.isArray(payload?.data)?payload.data:Object.values(payload?.data?.categories||{}).flat();
    const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
    const g18=rates.gold18;
@@ -373,7 +376,7 @@ async function loadMarketPrices(){
  }
  console.error('AETERNIX market API failure:',lastError);
 }
-loadMarketPrices();setInterval(loadMarketPrices,5*60*1000);
+loadMarketPrices();setInterval(loadMarketPrices,10*60*1000);
 
 /* Gentle scroll-linked parallax and twinkling gold dust */
 (()=>{const canvas=document.getElementById('goldDustCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],scrollY=window.scrollY||0;
