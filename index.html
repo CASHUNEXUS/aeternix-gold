@@ -257,6 +257,7 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
  #calculator .field{min-width:0;width:100%}
  #calculator .field input,#calculator .field select{width:100%;min-width:0;max-width:100%;padding:10px 7px;font-size:13px}
 }
+@media(max-width:380px){#calculator .formrow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -340,7 +341,7 @@ async function loadMarketPrices(){
    else records=Array.isArray(payload?.data)?payload.data:(Array.isArray(payload?.data?.items)?payload.data.items:Object.values(payload?.data?.categories||{}).flat());
    const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
-   const g18=rates.gold18;const rateNum=item=>Number(String(item?.price??'').replace(/[\\s,٬]/g,''));
+   const g18=rates.gold18;const rateNum=item=>{const raw=item?.price??item?.value??'';const normalized=String(raw).replace(/[\s,٬،٫]/g,'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return Number(normalized);};
    if(!g18||!Number.isFinite(rateNum(g18))||rateNum(g18)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
    const pct=item=>Number(item?.change_pct||0);
    const stamp=source.shape==='tgju'?(g18.updated_utc||payload?.date||''):(source.shape==='nerkhara'?(g18.updated_utc||payload.generated_utc):(g18.timestamp_jalali||g18.timestamp_tehran||payload?.data?.generated_at_jalali));
