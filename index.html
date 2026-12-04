@@ -505,6 +505,49 @@ header{background:rgba(250,247,240,.86)!important;backdrop-filter:blur(18px)!imp
 .chat-close{color:#806744!important}
 .chat-launch{background:#b18f5d!important;border-color:#e3d1ad!important;color:white!important}
 @media(max-width:700px){.hero{min-height:500px!important;padding:75px 7vw 82px!important}.hero:after{background:rgba(248,244,235,.62)!important}.hero h1{font-size:40px!important}.photo-main{height:300px!important}.section{padding:42px 0!important}.price-card,.box,.product{box-shadow:0 7px 22px rgba(67,48,25,.05)!important}}
+</style><style>
+/* FINAL ART-DIRECTED PHOTO LAYOUT — no black UI, minimal frames */
+:root{--bg:#f7f3eb!important;--panel:transparent!important;--panel2:transparent!important;--gold:#a18151!important;--gold2:#b99a6a!important;--muted:#817566!important;--line:transparent!important;--white:#4a4035!important;--shadow:none!important}
+html,body{background:#f7f3eb!important;color:#4a4035!important}
+body{background:linear-gradient(180deg,#faf7f0,#f3ecdf)!important}
+.topline{background:rgba(235,226,211,.55)!important;border:0!important;color:#796b59!important}
+header{background:rgba(250,247,240,.76)!important;border:0!important;box-shadow:0 1px 18px #79634512!important}
+.brand strong,.brand small,.links,.links a{color:#5d4d3b!important}
+.mark{border:1px solid #b99a6a!important;color:#a18151!important;box-shadow:none!important}
+.btn,.btn.primary{background:#a98a5e!important;color:#fff!important;border:0!important;border-radius:2px!important;box-shadow:none!important}
+.btn.ghost{background:transparent!important;color:#816743!important;border:1px solid #c9b797!important}
+.hero{background:transparent!important}
+.hero:before{background-image:url('assets/maison-boutique-interior.webp')!important;filter:blur(7px) brightness(1.1) saturate(.68)!important}
+.hero:after{background:linear-gradient(90deg,rgba(248,244,235,.78),rgba(248,244,235,.5),rgba(248,244,235,.22))!important}
+.hero h1,.section-head h2{color:#514332!important}
+.hero p,.section-head p{color:#726451!important}
+.photo-showcase{gap:20px!important}
+.photo-main,.photo-tile{border:0!important;border-radius:0!important;box-shadow:none!important}
+.section{background:transparent!important}
+.price-card,.box,.why .box,.cta{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.price-card:before,.box:before,.cta:before{display:none!important}
+.price-card strong,.product-estimate,.product-foot b{color:#8e7048!important}
+.marketbar{background:transparent!important;border:0!important;color:#776957!important}
+.field input,.field select,.search{background:rgba(255,253,248,.7)!important;border:0!important;border-bottom:1px solid #d8cbb8!important;border-radius:0!important;color:#4a4035!important}
+.result{background:rgba(235,226,211,.55)!important;border:0!important;border-radius:0!important}
+.product{position:relative!important;isolation:isolate!important;min-height:440px!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#d9cdbb!important;box-shadow:none!important}
+.product:before{content:""!important;display:block!important;position:absolute!important;inset:-9px!important;z-index:-1!important;background:var(--product-bg) center/cover!important;filter:blur(7px) brightness(.77) saturate(.78)!important;transform:scale(1.04)!important}
+.product-art{position:absolute!important;inset:0!important;height:100%!important;background:transparent!important;z-index:-2!important}
+.product-art img{width:100%!important;height:100%!important;object-fit:cover!important;opacity:.82!important;filter:brightness(.82) saturate(.8)!important}
+.product-info{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:25px!important;background:linear-gradient(0deg,rgba(48,37,25,.76),rgba(48,37,25,.12) 65%,rgba(48,37,25,.04))!important;color:#fff!important}
+.product-info small,.product-info h3,.product-weight,.product-weight b,.product-estimate,.product-foot b{color:#fff!important}
+.product-info h3{font-size:22px!important;font-weight:500!important}
+.product-weight{opacity:.9!important}
+.product-estimate{font-size:18px!important;color:#f2dfb9!important}
+.product-foot{border:0!important;background:transparent!important}
+.product-foot .pill{border:0!important;background:rgba(255,255,255,.17)!important;color:#fff!important}
+.product:hover{transform:translateY(-3px)!important;box-shadow:none!important}
+.chat-panel{background:rgba(255,253,248,.96)!important;border:1px solid #ddcfba!important;color:#4a4035!important}
+.chat-head{background:#f1e9dd!important;color:#4a4035!important}
+.chat-msg.bot{background:#f2eadf!important;color:#4a4035!important}
+.chat-launch{background:#a98a5e!important;color:#fff!important}
+.footer{background:transparent!important;border:0!important;color:#807362!important}
+@media(max-width:700px){.product{min-height:330px!important}.product-info{padding:15px!important}.product-info h3{font-size:17px!important}.product-estimate{font-size:15px!important}}
 </style></head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
@@ -684,4 +727,4 @@ loadMarketPrices();setInterval(loadMarketPrices,60*60*1000);
 <script>
 (()=>{const root=document.getElementById('luxurySlider');if(!root)return;const slides=[...root.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#luxuryDots button')],title=document.getElementById('luxurySlideTitle'),titles=['هنرِ درخشش، در قابِ لوکس','طلای ناب؛ شکوهی ماندگار','جواهراتی برای لحظه‌های خاص','دزرت ایگل طلایی؛ یک اثر کلکسیونی'];let index=0;function show(n){index=n;slides.forEach((x,i)=>x.classList.toggle('active',i===n));dots.forEach((x,i)=>x.classList.toggle('active',i===n));title.textContent=titles[n]}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));setInterval(()=>show((index+1)%slides.length),4800)})();
 </script>
-\n<script>document.querySelectorAll('.photo-showcase img').forEach((img,i)=>{img.addEventListener('error',()=>{if(img.dataset.svgFallback)return;img.dataset.svgFallback='1';const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="g"><stop stop-color="#090806"/><stop offset=".5" stop-color="#493516"/><stop offset="1" stop-color="#090806"/></linearGradient><radialGradient id="r"><stop stop-color="#f3dda0" stop-opacity=".75"/><stop offset="1" stop-color="#c9a45b" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="700" fill="url(#g)"/><circle cx="600" cy="330" r="330" fill="url(#r)"/><g fill="none" stroke="#e8ca80" stroke-width="5"><path d="M300 270 420 150H780L900 270 600 570Z"/><path d="M300 270H900M420 150 480 270 600 150 720 270 780 150M480 270 600 570 720 270"/></g><text x="600" y="640" text-anchor="middle" fill="#f3dda0" font-family="serif" font-size="42" letter-spacing="12">AETERNIX GOLD</text></svg>';img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(art);});});</script>\n</body></html>
+\n<script>document.querySelectorAll('.photo-showcase img').forEach((img,i)=>{img.addEventListener('error',()=>{if(img.dataset.svgFallback)return;img.dataset.svgFallback='1';const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="g"><stop stop-color="#090806"/><stop offset=".5" stop-color="#493516"/><stop offset="1" stop-color="#090806"/></linearGradient><radialGradient id="r"><stop stop-color="#f3dda0" stop-opacity=".75"/><stop offset="1" stop-color="#c9a45b" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="700" fill="url(#g)"/><circle cx="600" cy="330" r="330" fill="url(#r)"/><g fill="none" stroke="#e8ca80" stroke-width="5"><path d="M300 270 420 150H780L900 270 600 570Z"/><path d="M300 270H900M420 150 480 270 600 150 720 270 780 150M480 270 600 570 720 270"/></g><text x="600" y="640" text-anchor="middle" fill="#f3dda0" font-family="serif" font-size="42" letter-spacing="12">AETERNIX GOLD</text></svg>';img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(art);});});</script>\n<script>(()=>{document.querySelectorAll('.product,.card').forEach(el=>{const img=el.querySelector('img');if(img&&img.getAttribute('src'))el.style.setProperty('--product-bg','url("'+img.getAttribute('src')+'")')})})();</script></body></html>
