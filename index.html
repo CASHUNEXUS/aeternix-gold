@@ -441,7 +441,71 @@ header{background:rgba(250,248,242,.94)!important;border-bottom:1px solid #e6dec
 @media(max-width:850px){.hero{gap:24px!important}.hero-art{min-height:360px!important}}
 @media(max-width:560px){.nav{height:70px!important}.brand strong{font-size:23px!important}.hero{padding-top:35px!important;min-height:0!important}.hero-art{min-height:290px!important}.photo-main{height:290px!important}.section{padding-top:42px!important;padding-bottom:42px!important}.price-card{background:#fffdf8!important}.products{gap:10px!important}.product-art{background:#eee8dd!important}}
 </style>
-</head>
+<style>
+/* MAISON DOREE INSPIRED — ivory editorial boutique, photographic atmosphere */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#f7f3eb;--panel:#fffdf8;--panel2:#f0e8db;--gold:#a98552;--gold2:#c3a16d;--muted:#8b7d6a;--line:#e6dccb;--white:#44382b;--shadow:0 16px 45px rgba(67,48,25,.08)}
+html,body{background:#f7f3eb!important;color:#44382b!important;font-family:'Noto Naskh Arabic',Georgia,serif!important}
+body{background:linear-gradient(180deg,#f8f5ee 0%,#f2ece1 100%)!important}
+.topline{background:#eee5d7!important;color:#756653!important;border-color:#e1d5c3!important}
+.demo,.eyebrow{color:#a18151!important}
+header{background:rgba(250,247,240,.86)!important;backdrop-filter:blur(18px)!important;border-bottom:1px solid #e6dccb!important}
+.brand strong,.brand small{color:#514332!important}
+.mark{border-color:#b99765!important;color:#a18151!important;box-shadow:none!important}
+.links{color:#655744!important}
+.links a:hover{color:#a18151!important}
+.btn{background:#a98a5e!important;border:1px solid #a98a5e!important;color:#fffdf8!important;border-radius:2px!important;box-shadow:none!important}
+.btn.ghost{background:transparent!important;color:#765c39!important;border-color:#bda47d!important}
+.iconbtn{color:#806744!important;border-color:#e0d4c2!important}
+.hero{position:relative!important;isolation:isolate;width:100%!important;max-width:none!important;margin:0!important;min-height:570px!important;padding:100px max(5vw,calc((100vw - 1160px)/2)) 110px!important;display:flex!important;align-items:center!important;text-align:right!important;overflow:hidden!important;background:#e8ddcc!important}
+.hero:before{content:"";position:absolute;inset:-18px;z-index:-2;background-image:url('https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=2200&q=90');background-position:center 47%;background-size:cover;filter:blur(5px) brightness(1.08) saturate(.72);transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(248,244,235,.78),rgba(248,244,235,.58) 45%,rgba(248,244,235,.18)),linear-gradient(0deg,rgba(248,244,235,.35),transparent 40%)}
+.hero>div:first-child{max-width:640px;padding:24px 0}
+.hero h1{font-family:'Playfair Display','Noto Naskh Arabic',serif!important;font-size:clamp(42px,6vw,76px)!important;line-height:1.28!important;color:#4b3b2b!important;font-weight:500!important}
+.hero h1 span{color:#a17b48!important}
+.hero p{color:#655747!important;font-size:16px!important;max-width:560px}
+.hero-note{color:#81715e!important}
+.hero-art{display:none!important}
+.photo-showcase{width:min(1160px,92%)!important;gap:18px!important}
+.photo-main,.photo-tile{border:0!important;border-radius:2px!important;box-shadow:0 15px 40px rgba(58,42,24,.12)!important}
+.photo-main img,.photo-tile img{filter:brightness(.93) saturate(.78)!important}
+.photo-main:after{background:linear-gradient(0deg,rgba(44,32,20,.62),transparent 68%)!important}
+.photo-copy h2{font-family:'Playfair Display','Noto Naskh Arabic',serif!important;color:#fff9ed!important}
+.photo-copy small{color:#f1dfbd!important}
+.section{padding-top:62px!important;padding-bottom:62px!important}
+.section-head h2{font-family:'Playfair Display','Noto Naskh Arabic',serif!important;color:#4d4031!important;font-weight:500!important}
+.section-head p,.sub,.price-card small,.unit{color:#8b7d6a!important}
+.price-card,.box,.product,.why .box,.cta{background:rgba(255,253,248,.92)!important;border:1px solid #e6dccb!important;border-radius:2px!important;box-shadow:0 12px 35px rgba(67,48,25,.055)!important;color:#4a3e31!important}
+.price-card:before,.box:before,.product:before,.cta:before{display:none!important}
+.price-card strong,.product-foot b,.product-estimate{color:#9a7547!important}
+.price-card span{color:#66856c!important}
+.marketbar{border-color:#d6c6ad!important;color:#776957!important}
+.marketbar b{color:#9a7547!important}
+.field label{color:#6e604f!important}
+.field input,.field select,.search{background:#fffdf8!important;border:1px solid #e2d7c6!important;color:#44382b!important}
+.result{background:#f4ecdf!important;border-color:#d9c6a5!important}
+.result strong{color:#9a7547!important}
+.product{overflow:hidden!important}
+.product-art{background:#eee5d8!important}
+.product-info h3{color:#4a3e31!important}
+.product-weight,.product-estimate small{color:#8b7d6a!important}
+.pill,.filter{border-color:#d7c6a9!important;color:#8d7048!important}
+.filter.active,.filter:hover{background:#a98a5e!important;color:white!important}
+.cta{background:linear-gradient(115deg,rgba(255,253,248,.92),rgba(237,226,209,.94)),url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1600&q=85') center/cover!important}
+.footer{border-color:#e3d8c8!important;color:#817360!important}
+.modal{background:rgba(55,43,29,.35)!important}
+.modal-card{background:#fffdf8!important;border:1px solid #d9c6a5!important;color:#44382b!important}
+.chat-panel{background:#fffdf8!important;border-color:#c8ad83!important}
+.chat-head{background:#f2eadf!important;border-color:#e3d4be!important}
+.chat-head strong{color:#665039!important}
+.chat-head small,.chat-disclaimer{color:#8b7d6a!important}
+.chat-avatar{background:#f4eadb!important;color:#a18151!important}
+.chat-msg.bot{background:#f5eee4!important;color:#4b4033!important;border-color:#e3d5c1!important}
+.chat-msg.user{background:#a98a5e!important;color:#fff!important}
+.chat-close{color:#806744!important}
+.chat-launch{background:#b18f5d!important;border-color:#e3d1ad!important;color:white!important}
+@media(max-width:700px){.hero{min-height:500px!important;padding:75px 7vw 82px!important}.hero:after{background:rgba(248,244,235,.62)!important}.hero h1{font-size:40px!important}.photo-main{height:300px!important}.section{padding:42px 0!important}.price-card,.box,.product{box-shadow:0 7px 22px rgba(67,48,25,.05)!important}}
+</style></head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
 <div class="gold-ambience" aria-hidden="true">
