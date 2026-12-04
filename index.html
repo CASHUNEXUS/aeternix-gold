@@ -248,7 +248,16 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
 .photo-tile img{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:760px){.photo-showcase{grid-template-columns:minmax(0,1fr)!important}.photo-main{height:310px!important}}
 @media(max-width:480px){.photo-main{height:275px!important}}
-\n/* Desktop gallery visibility guard + resilient external-image fallbacks */\n.photo-showcase{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;min-height:390px}.photo-main,.photo-side,.photo-tile{display:block!important;visibility:visible!important;opacity:1!important}.photo-side{display:grid!important}.photo-main .slide{display:block!important;visibility:visible!important}.photo-main .slide.active{opacity:1!important;z-index:1}.photo-main img,.photo-tile img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important}\n</style>
+\n/* Desktop gallery visibility guard + resilient external-image fallbacks */\n.photo-showcase{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;min-height:390px}.photo-main,.photo-side,.photo-tile{display:block!important;visibility:visible!important;opacity:1!important}.photo-side{display:grid!important}.photo-main .slide{display:block!important;visibility:visible!important}.photo-main .slide.active{opacity:1!important;z-index:1}.photo-main img,.photo-tile img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important}\n
+/* Responsive calculator fields: prevent karat and seller-profit controls escaping on phones */
+@media(max-width:560px){
+ #calculator .tools{width:100%;grid-template-columns:minmax(0,1fr)}
+ #calculator .box{width:100%;min-width:0;padding:16px}
+ #calculator .formrow{width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ #calculator .field{min-width:0;width:100%}
+ #calculator .field input,#calculator .field select{width:100%;min-width:0;max-width:100%;padding:10px 7px;font-size:13px}
+}
+</style>
 </head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
@@ -301,7 +310,7 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
 <script>
 const fmt=n=>Math.round(n).toLocaleString('fa-IR');
 let rate18=0;
-function calculate(){const w=Math.max(0,Number(document.getElementById('weight').value)||0),k=Number(document.getElementById('karat').value),wage=Math.max(0,Number(document.getElementById('wage').value)||0),profit=Math.max(0,Number(document.getElementById('profit').value)||0),tax=Math.max(0,Number(document.getElementById('tax').value)||0);const base=w*rate18*(k/18),making=base*wage/100,profitVal=(base+making)*profit/100,taxVal=(making+profitVal)*tax/100,total=base+making+profitVal+taxVal;document.getElementById('total').textContent=fmt(total)+' تومان';document.getElementById('breakdown').textContent='اصل طلا '+fmt(base)+' + اجرت، سود و مالیات نمونه';}
+function calculate(){if(!(rate18>0)){document.getElementById('total').textContent='در انتظار نرخ معتبر';document.getElementById('breakdown').textContent='اتصال منبع قیمت هنوز برقرار نشده است';return;}const w=Math.max(0,Number(document.getElementById('weight').value)||0),k=Number(document.getElementById('karat').value),wage=Math.max(0,Number(document.getElementById('wage').value)||0),profit=Math.max(0,Number(document.getElementById('profit').value)||0),tax=Math.max(0,Number(document.getElementById('tax').value)||0);const base=w*rate18*(k/18),making=base*wage/100,profitVal=(base+making)*profit/100,taxVal=(making+profitVal)*tax/100,total=base+making+profitVal+taxVal;document.getElementById('total').textContent=fmt(total)+' تومان';document.getElementById('breakdown').textContent='اصل طلا '+fmt(base)+' + اجرت، سود و مالیات نمونه';}
 document.getElementById('calculate').addEventListener('click',calculate);calculate();
 function convert(){const w=Math.max(0,Number(document.getElementById('convertWeight').value)||0),k=Number(document.getElementById('fromKarat').value);document.getElementById('pure').textContent=(w*k/24).toLocaleString('fa-IR',{maximumFractionDigits:3})+' گرم';}
 document.getElementById('convertWeight').addEventListener('input',convert);document.getElementById('fromKarat').addEventListener('change',convert);convert();
@@ -322,12 +331,12 @@ async function loadMarketPrices(){
  const status=document.getElementById('apiStatus');let lastError=null;
  for(const source of MARKET_SOURCES){
   try{
-   let response,payload;const attempts=[source.url,'https://api.allorigins.win/raw?url='+encodeURIComponent(source.url),'https://corsproxy.io/?url='+encodeURIComponent(source.url)];let fetchError=null;for(const endpoint of attempts){try{response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);payload=await response.json();fetchError=null;break;}catch(e){fetchError=e;}}if(fetchError)throw new Error(source.name+' direct/proxy fetch failed: '+fetchError.message);let records=[];
+   let response,payload;const attempts=[source.url,...(source.shape==='iran'?['https://cdn.jsdelivr.net/gh/iran-market/iran-market.github.io@main/data/popular.json','https://raw.githack.com/iran-market/iran-market.github.io/main/data/popular.json']:[]),'https://api.allorigins.win/raw?url='+encodeURIComponent(source.url),'https://corsproxy.io/?url='+encodeURIComponent(source.url)];let fetchError=null;for(const endpoint of attempts){try{response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);payload=await response.json();fetchError=null;break;}catch(e){fetchError=e;}}if(fetchError)throw new Error(source.name+' direct/proxy fetch failed: '+fetchError.message);let records=[];
    if(payload&&typeof payload.contents==='string'){try{payload=JSON.parse(payload.contents);}catch(e){throw new Error('Proxy payload JSON decode failed: '+e.message);}}
    if(source.shape==='tgju'){
     const current=payload?.current||{};
     records=Object.entries(current).map(([key,v])=>({id:key,price:Number(String(v?.p??'').replace(/,/g,''))/10,change_pct:Number(v?.dp??0),updated_utc:v?.dt||payload?.date||'',stale:false}));
-   }else if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
+   }else if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:(Array.isArray(payload.data?.items)?payload.data.items:(payload.item?[payload.item]:[]));
    else records=Array.isArray(payload?.data)?payload.data:(Array.isArray(payload?.data?.items)?payload.data.items:Object.values(payload?.data?.categories||{}).flat());
    const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
@@ -335,12 +344,12 @@ async function loadMarketPrices(){
    if(!g18||!Number.isFinite(Number(g18.price))||Number(g18.price)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
    const pct=item=>Number(item?.change_pct||0);
    const stamp=source.shape==='tgju'?(g18.updated_utc||payload?.date||''):(source.shape==='nerkhara'?(g18.updated_utc||payload.generated_utc):(g18.timestamp_jalali||g18.timestamp_tehran||payload?.data?.generated_at_jalali));
-   rate18=Number(g18.price);
-   const savedRates={source:source.name,stamp:stamp||'',savedAt:Date.now(),rates:Object.fromEntries(Object.entries(rates).map(([k,v])=>[k,v?{price:Number(v.price),change_pct:pct(v)}:null]))};
+   rate18=rateNum(g18);
+   const savedRates={source:source.name,stamp:stamp||'',savedAt:Date.now(),rates:Object.fromEntries(Object.entries(rates).map(([k,v])=>[k,v?{price:rateNum(v),change_pct:pct(v)}:null]))};
    try{localStorage.setItem('aeternixGoldLastRates',JSON.stringify(savedRates));}catch(e){console.warn('Price cache unavailable',e)}
-   const paint=(id,item)=>{if(item&&Number.isFinite(Number(item.price))&&Number(item.price)>0)document.getElementById(id).textContent=fmt(item.price);};
+   const paint=(id,item)=>{if(item&&Number.isFinite(rateNum(item))&&rateNum(item)>0)document.getElementById(id).textContent=fmt(rateNum(item));};
    paint('goldPrice',rates.gold18);paint('gold24',rates.gold24);paint('mesghal',rates.mesghal);paint('usdPrice',rates.usd);
-   document.getElementById('chartCurrent').innerHTML=fmt(g18.price)+' <small style="font-size:12px">تومان</small>';
+   document.getElementById('chartCurrent').innerHTML=fmt(rateNum(g18))+' <small style="font-size:12px">تومان</small>';
    paint('board18',rates.gold18);paint('board24',rates.gold24);paint('boardMesghal',rates.mesghal);paint('boardUsd',rates.usd);paint('boardEmami',rates.emami);paint('boardQuarter',rates.quarter);
    const boardChange=(id,item)=>{if(item){const n=pct(item),el=document.getElementById(id);el.textContent=(n>0?'▲ ':n<0?'▼ ':'• ')+Math.abs(n).toLocaleString('fa-IR')+'٪';el.style.color=n>0?'var(--green)':n<0?'var(--red)':'var(--muted)';}};
    boardChange('board18change',rates.gold18);boardChange('board24change',rates.gold24);boardChange('boardMesghalchange',rates.mesghal);boardChange('boardUsdchange',rates.usd);boardChange('boardEmamichange',rates.emami);boardChange('boardQuarterchange',rates.quarter);
