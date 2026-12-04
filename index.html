@@ -248,7 +248,7 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
 .photo-tile img{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:760px){.photo-showcase{grid-template-columns:minmax(0,1fr)!important}.photo-main{height:310px!important}}
 @media(max-width:480px){.photo-main{height:275px!important}}
-</style>
+\n/* Desktop gallery visibility guard + resilient external-image fallbacks */\n.photo-showcase{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;min-height:390px}.photo-main,.photo-side,.photo-tile{display:block!important;visibility:visible!important;opacity:1!important}.photo-side{display:grid!important}.photo-main .slide{display:block!important;visibility:visible!important}.photo-main .slide.active{opacity:1!important;z-index:1}.photo-main img,.photo-tile img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important}\n</style>
 </head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
@@ -322,9 +322,7 @@ async function loadMarketPrices(){
  const status=document.getElementById('apiStatus');let lastError=null;
  for(const source of MARKET_SOURCES){
   try{
-   const response=await fetch(source.url,{cache:'no-store'});
-   if(!response.ok)throw new Error(source.name+' HTTP '+response.status);
-   const payload=await response.json();let records=[];
+   let response,payload;const attempts=[source.url,'https://api.allorigins.win/raw?url='+encodeURIComponent(source.url),'https://corsproxy.io/?url='+encodeURIComponent(source.url)];let fetchError=null;for(const endpoint of attempts){try{response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);payload=await response.json();fetchError=null;break;}catch(e){fetchError=e;}}if(fetchError)throw new Error(source.name+' direct/proxy fetch failed: '+fetchError.message);let records=[];
    if(source.shape==='tgju'){
     const current=payload?.current||{};
     records=Object.entries(current).map(([key,v])=>({id:key,price:Number(String(v?.p??'').replace(/,/g,''))/10,change_pct:Number(v?.dp??0),updated_utc:v?.dt||payload?.date||'',stale:false}));
@@ -423,4 +421,4 @@ window.addEventListener('scroll',()=>{scrollY=window.scrollY||0;document.querySe
 <script>
 (()=>{const root=document.getElementById('luxurySlider');if(!root)return;const slides=[...root.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#luxuryDots button')],title=document.getElementById('luxurySlideTitle'),titles=['هنرِ درخشش، در قابِ لوکس','طلای ناب؛ شکوهی ماندگار','جواهراتی برای لحظه‌های خاص','دزرت ایگل طلایی؛ یک اثر کلکسیونی'];let index=0;function show(n){index=n;slides.forEach((x,i)=>x.classList.toggle('active',i===n));dots.forEach((x,i)=>x.classList.toggle('active',i===n));title.textContent=titles[n]}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));setInterval(()=>show((index+1)%slides.length),4800)})();
 </script>
-</body></html>
+\n<script>document.querySelectorAll('.photo-showcase img').forEach((img,i)=>{img.addEventListener('error',()=>{const backups=['https://images.pexels.com/photos/ jewelry/pexels-photo- jewelry.jpeg','https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80'];if(!img.dataset.fallback){img.dataset.fallback='1';img.src=backups[i%backups.length].replace(' jewelry','jewelry');}else{img.style.display='none';}});});</script>\n</body></html>
