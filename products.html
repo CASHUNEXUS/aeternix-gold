@@ -98,4 +98,28 @@ body{padding:0!important;background:linear-gradient(180deg,#faf7f0,#f1e9dc)!impo
 try{const cached=JSON.parse(localStorage.getItem('aeternixGoldLastRates')||'null');paint(Number(cached?.rates?.gold18?.price||0));}catch(e){}
 fetch('https://nerkhara.com/api/v1/latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('rate');return r.json();}).then(data=>{const items=Array.isArray(data.items)?data.items:(Array.isArray(data.data?.items)?data.data.items:[]);const item=items.find(x=>x.id==='gold-18k');const rate=Number(String(item?.price??'').replace(/[\\s,٬،٫]/g,'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(rate>0)paint(rate);}).catch(()=>{});
 })();
-</script><script>(()=>{document.querySelectorAll('.product,.card').forEach(el=>{const img=el.querySelector('img');if(img&&img.getAttribute('src'))el.style.setProperty('--product-bg','url("'+img.getAttribute('src')+'")')})})();</script></body></html>
+</script><script>(()=>{document.querySelectorAll('.product,.card').forEach(el=>{const img=el.querySelector('img');if(img&&img.getAttribute('src'))el.style.setProperty('--product-bg','url("'+img.getAttribute('src')+'")')})})();</script>
+<style id="aeternix-products-ivory-final">
+html,body{background:#f8f5ee!important;color:#514638!important}
+body{background:linear-gradient(180deg,#faf7f0,#f1e9dc)!important}
+.wrap{background:transparent!important;border:0!important;box-shadow:none!important}
+.head{background:linear-gradient(90deg,rgba(250,247,240,.82),rgba(250,247,240,.35)),url('assets/maison-boutique-interior.webp') center/cover!important;border:0!important;box-shadow:none!important}
+.head:before{background-image:url('assets/maison-boutique-interior.webp')!important;filter:blur(12px) brightness(1.18) saturate(.65)!important;opacity:.65!important}
+.head:after{background:rgba(250,247,240,.32)!important}
+.head .gold,.head h1,.head p{color:#514638!important}
+.grid{gap:clamp(12px,2vw,26px)!important}
+.card{position:relative!important;isolation:isolate!important;min-height:430px!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+.card:before{content:""!important;position:absolute!important;inset:-12px!important;z-index:0!important;background:var(--product-bg) center/cover!important;filter:blur(16px) brightness(1.18) saturate(.68)!important;opacity:.48!important;transform:scale(1.05)!important}
+.art{position:absolute!important;inset:0!important;height:100%!important;z-index:1!important;background:transparent!important;border:0!important}
+.art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.94!important;filter:brightness(1.08) saturate(.78)!important;transition:transform .7s!important}
+.card:hover .art img{transform:scale(1.045)!important}
+.info{position:absolute!important;z-index:2!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:clamp(14px,2vw,25px)!important;background:linear-gradient(0deg,rgba(250,247,240,.97),rgba(250,247,240,.72) 36%,rgba(250,247,240,.04) 78%)!important;color:#514638!important}
+.info small,.info h3,.info p,.weight,.estimate,.disclaimer{color:#514638!important;text-shadow:none!important}
+.info h3{font-size:clamp(16px,1.8vw,22px)!important;font-weight:500!important}
+.weight,.disclaimer{opacity:.82!important}
+.estimate{font-size:19px!important;color:#8c7049!important;font-weight:600!important}
+.btn{background:rgba(255,253,248,.78)!important;color:#80633a!important;border:1px solid rgba(164,139,101,.3)!important;border-radius:2px!important;box-shadow:none!important}
+.foot{border:0!important;border-top:1px solid #e6dccb!important;color:#817566!important;background:rgba(245,239,228,.45)!important;padding:25px 0!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.card{min-height:350px!important}.info{padding:13px!important}.info h3{font-size:15px!important}.estimate{font-size:14px!important}}
+@media(max-width:390px){.card{min-height:300px!important}.info{padding:10px!important}}
+</style></body></html>
