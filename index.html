@@ -323,11 +323,12 @@ async function loadMarketPrices(){
  for(const source of MARKET_SOURCES){
   try{
    let response,payload;const attempts=[source.url,'https://api.allorigins.win/raw?url='+encodeURIComponent(source.url),'https://corsproxy.io/?url='+encodeURIComponent(source.url)];let fetchError=null;for(const endpoint of attempts){try{response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);payload=await response.json();fetchError=null;break;}catch(e){fetchError=e;}}if(fetchError)throw new Error(source.name+' direct/proxy fetch failed: '+fetchError.message);let records=[];
+   if(payload&&typeof payload.contents==='string'){try{payload=JSON.parse(payload.contents);}catch(e){throw new Error('Proxy payload JSON decode failed: '+e.message);}}
    if(source.shape==='tgju'){
     const current=payload?.current||{};
     records=Object.entries(current).map(([key,v])=>({id:key,price:Number(String(v?.p??'').replace(/,/g,''))/10,change_pct:Number(v?.dp??0),updated_utc:v?.dt||payload?.date||'',stale:false}));
    }else if(source.shape==='nerkhara')records=Array.isArray(payload.items)?payload.items:[];
-   else records=Array.isArray(payload?.data)?payload.data:Object.values(payload?.data?.categories||{}).flat();
+   else records=Array.isArray(payload?.data)?payload.data:(Array.isArray(payload?.data?.items)?payload.data.items:Object.values(payload?.data?.categories||{}).flat());
    const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
    const g18=rates.gold18;
@@ -369,7 +370,7 @@ async function loadMarketPrices(){
   status.textContent='نمایش آخرین نرخ ذخیره‌شده · '+ageText+' · بازار بسته است یا منبع قیمت در دسترس نیست · '+(cached.source||'ذخیره مرورگر');
   status.style.color='#e6b16b';calculate();
  }else{
-  status.textContent='دریافت قیمت ناموفق بود و هنوز نرخ معتبری برای نمایش ذخیره نشده است.';
+  status.textContent='خطای دریافت نرخ: '+(lastError?.message||'خطای نامشخص')+'؛ جزئیات در Console مرورگر.';
   status.style.color='var(--red)';
  }
  console.error('AETERNIX market API failure:',lastError);
@@ -421,4 +422,4 @@ window.addEventListener('scroll',()=>{scrollY=window.scrollY||0;document.querySe
 <script>
 (()=>{const root=document.getElementById('luxurySlider');if(!root)return;const slides=[...root.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#luxuryDots button')],title=document.getElementById('luxurySlideTitle'),titles=['هنرِ درخشش، در قابِ لوکس','طلای ناب؛ شکوهی ماندگار','جواهراتی برای لحظه‌های خاص','دزرت ایگل طلایی؛ یک اثر کلکسیونی'];let index=0;function show(n){index=n;slides.forEach((x,i)=>x.classList.toggle('active',i===n));dots.forEach((x,i)=>x.classList.toggle('active',i===n));title.textContent=titles[n]}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));setInterval(()=>show((index+1)%slides.length),4800)})();
 </script>
-\n<script>document.querySelectorAll('.photo-showcase img').forEach((img,i)=>{img.addEventListener('error',()=>{const backups=['https://images.pexels.com/photos/ jewelry/pexels-photo- jewelry.jpeg','https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80'];if(!img.dataset.fallback){img.dataset.fallback='1';img.src=backups[i%backups.length].replace(' jewelry','jewelry');}else{img.style.display='none';}});});</script>\n</body></html>
+\n<script>document.querySelectorAll('.photo-showcase img').forEach((img,i)=>{img.addEventListener('error',()=>{const backups=['https://images.pexels.com/photos/ jewelry/pexels-photo- jewelry.jpeg','https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80'];if(!img.dataset.fallback){img.dataset.fallback='1';img.src=backups[i%backups.length].replace(' jewelry','jewelry');}else{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090806"/><stop offset=".48" stop-color="#493516"/><stop offset="1" stop-color="#090806"/></linearGradient><radialGradient id="r"><stop stop-color="#f3dda0" stop-opacity=".85"/><stop offset="1" stop-color="#c9a45b" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="700" fill="url(#g)"/><circle cx="600" cy="330" r="330" fill="url(#r)"/><g fill="none" stroke="#e8ca80" stroke-width="5" opacity=".8"><path d="M300 270 420 150H780L900 270 600 570Z"/><path d="M300 270H900M420 150 480 270 600 150 720 270 780 150M480 270 600 570 720 270"/><rect x="70" y="70" width="1060" height="560" stroke-width="2" opacity=".45"/></g><text x="600" y="640" text-anchor="middle" fill="#f3dda0" font-family="serif" font-size="42" letter-spacing="12">AETERNIX GOLD</text></svg>';img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);}});});</script>\n</body></html>
