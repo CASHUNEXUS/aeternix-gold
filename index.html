@@ -396,7 +396,7 @@ async function loadMarketPrices(){
  }
  console.error('AETERNIX market API failure:',lastError);
 }
-loadMarketPrices();setInterval(loadMarketPrices,10*60*1000);
+loadMarketPrices();setInterval(loadMarketPrices,60*60*1000);
 
 /* Lightweight decorative canvas; deliberately simple for parser compatibility */
 (()=>{const canvas=document.getElementById('goldDustCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0;function resize(){w=window.innerWidth;h=window.innerHeight;canvas.width=w;canvas.height=h;canvas.style.width=w+'px';canvas.style.height=h+'px';}function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<42;i++){const x=(i*97+Date.now()/90)%Math.max(w,1);const y=(i*53+Date.now()/160)%Math.max(h,1);ctx.fillStyle='rgba(232,202,128,.32)';ctx.fillRect(x,y,1.5,1.5);}requestAnimationFrame(draw);}window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);})();
