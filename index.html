@@ -223,11 +223,11 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
 .product-art svg{display:none}
 .product-art:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s ease;filter:brightness(.85) saturate(.9)}
 .product:hover .product-art:before{transform:scale(1.08)}
-.product:nth-child(1) .product-art:before{background-image:url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85')}
-.product:nth-child(2) .product-art:before{background-image:url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85')}
-.product:nth-child(3) .product-art:before{background-image:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85')}
-.product:nth-child(4) .product-art:before{background-image:url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=900&q=85')}
-.product:nth-child(5) .product-art:before{background-image:url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85')}
+.product:nth-child(1) .product-art:before{background-image:url('assets/ring-1.webp.jpeg')}
+.product:nth-child(2) .product-art:before{background-image:url('assets/necklace-2.webp.jpeg')}
+.product:nth-child(3) .product-art:before{background-image:url('assets/bracelet-2.webp.jpg')}
+.product:nth-child(4) .product-art:before{background-image:url('assets/necklace-1.webp')}
+.product:nth-child(5) .product-art:before{background-image:url('assets/bracelet-1.webp.jpg')}
 @media(max-width:760px){.photo-showcase{grid-template-columns:1fr}.photo-main{height:310px}.photo-side{grid-template-columns:1fr 1fr;grid-template-rows:150px}.photo-tile{min-height:150px}.photo-copy{right:18px;bottom:22px}.photo-dots{bottom:24px;left:18px}}
 @media(max-width:480px){.photo-main{height:275px}.photo-side{grid-template-rows:125px}.photo-tile{min-height:125px}.photo-tile span{font-size:11px;right:10px;bottom:8px}}
 
@@ -269,7 +269,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b351c55,transparent 42%),lin
 .topline{background:#21180f;color:#c5b48f;border-color:#745a32}
 header{background:#0b0908eF;border-bottom:1px solid #9a773d88}
 .brand strong{color:#f2dda7}
-.hero{width:min(1280px,94%);min-height:570px;padding:70px clamp(22px,5vw,70px);margin:26px auto 34px;position:relative;overflow:hidden;border:1px solid #a9874d;border-radius:4px;background:linear-gradient(90deg,rgba(8,7,6,.97) 0%,rgba(8,7,6,.88) 43%,rgba(8,7,6,.25) 100%),url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=2000&q=90') center/cover;box-shadow:0 25px 70px #000b,inset 0 0 0 7px #171109,inset 0 0 0 8px #8a693b}
+.hero{width:min(1280px,94%);min-height:570px;padding:70px clamp(22px,5vw,70px);margin:26px auto 34px;position:relative;overflow:hidden;border:1px solid #a9874d;border-radius:4px;background:linear-gradient(90deg,rgba(8,7,6,.97) 0%,rgba(8,7,6,.88) 43%,rgba(8,7,6,.25) 100%),url('assets/ring-1.webp.jpeg') center/cover;box-shadow:0 25px 70px #000b,inset 0 0 0 7px #171109,inset 0 0 0 8px #8a693b}
 .hero:after{content:'AETERNIX  ·  GOLD BOUTIQUE';position:absolute;bottom:18px;left:28px;color:#e2c47e;letter-spacing:4px;font-size:9px;opacity:.8}
 .hero>div:first-child{position:relative;z-index:2;max-width:570px;text-align:right}
 .hero .eyebrow{color:#e2c47e;letter-spacing:3px}
@@ -358,7 +358,7 @@ header{background:rgba(250,248,242,.94)!important;border-bottom:1px solid #e6dec
 .hero h1 span{color:#a18151!important}
 .hero p{color:#81786b!important;font-size:15px!important}
 .hero-note{color:#a1988b!important}
-.hero-art{min-height:440px!important;border-radius:2px!important;overflow:hidden!important;background:#e8dfd0 url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1400&q=90') center 48%/cover no-repeat!important;box-shadow:0 18px 48px rgba(63,47,26,.12)!important}
+.hero-art{min-height:440px!important;border-radius:2px!important;overflow:hidden!important;background:#e8dfd0 url('assets/bracelet-1.webp.jpg') center 48%/cover no-repeat!important;box-shadow:0 18px 48px rgba(63,47,26,.12)!important}
 .hero-art:after{content:'MAISON DE L’ÉLÉGANCE';position:absolute;bottom:20px;left:22px;color:#fffaf0;font:500 13px 'Cormorant Garamond',serif;letter-spacing:4px;text-shadow:0 1px 8px #0008}
 .halo,.gem,.art-caption{display:none!important}
 .photo-showcase{margin-top:22px!important;margin-bottom:48px!important;gap:18px!important}
@@ -491,7 +491,7 @@ header{background:rgba(250,247,240,.86)!important;backdrop-filter:blur(18px)!imp
 .product-weight,.product-estimate small{color:#8b7d6a!important}
 .pill,.filter{border-color:#d7c6a9!important;color:#8d7048!important}
 .filter.active,.filter:hover{background:#a98a5e!important;color:white!important}
-.cta{background:linear-gradient(115deg,rgba(255,253,248,.92),rgba(237,226,209,.94)),url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1600&q=85') center/cover!important}
+.cta{background:linear-gradient(115deg,rgba(255,253,248,.92),rgba(237,226,209,.94)),url('assets/necklace-1.webp') center/cover!important}
 .footer{border-color:#e3d8c8!important;color:#817360!important}
 .modal{background:rgba(55,43,29,.35)!important}
 .modal-card{background:#fffdf8!important;border:1px solid #d9c6a5!important;color:#44382b!important}
@@ -562,16 +562,16 @@ header{background:rgba(250,247,240,.76)!important;border:0!important;box-shadow:
 <div class="hero-art"><div class="halo"></div><div class="gem"><svg viewBox="0 0 220 270" fill="none"><path d="M110 8 190 72 176 190 110 260 44 190 30 72Z" stroke="#E8CA80" stroke-width="2"/><path d="m30 72 80 20 80-20M44 190l66-98 66 98M110 8v84m0 168V92M30 72l80 188 80-188M190 72 44 190m132 0L30 72" stroke="#D8B568" stroke-width="1.5"/><path d="m110 8 80 64-80 20-80-20Z" fill="#D8B568" fill-opacity=".12"/><path d="m30 72 80 20 66 98-66 70-66-70Z" fill="#D8B568" fill-opacity=".08"/><circle cx="110" cy="92" r="5" fill="#F3DDA0"/></svg></div><div class="art-caption">CRAFTED TO SHINE</div></div></section>
 <section class="photo-showcase" aria-label="گالری لوکس طلا و جواهر">
  <div class="photo-main" id="luxurySlider">
-  <div class="slide active"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1800&q=90" alt="ویترین لوکس طلا و جواهر"></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1800&q=90" alt="شمش‌های طلای خالص"></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=90" alt="زیورآلات طلایی لوکس"></div>
-  <div class="slide"><img src="https://teegunvault.com/cdn/shop/files/9400765C-36E9-44EB-80AF-95B7595A7626.png?v=1697065614&width=1445" alt="دزرت ایگل با روکش طلایی، تصویر نمایشی کلکسیونی"></div>
+  <div class="slide active"><img src="assets/maison-boutique-interior.webp" alt="ویترین لوکس طلا و جواهر"></div>
+  <div class="slide"><img src="assets/necklace-1.webp" alt="شمش‌های طلای خالص"></div>
+  <div class="slide"><img src="assets/bracelet-1.webp.jpg" alt="زیورآلات طلایی لوکس"></div>
+  <div class="slide"><img src="assets/ring-2.webp.jpg" alt="دزرت ایگل با روکش طلایی، تصویر نمایشی کلکسیونی"></div>
   <div class="photo-copy"><small>AETERNIX GOLD • THE LUXURY EDIT</small><h2 id="luxurySlideTitle">هنرِ درخشش، در قابِ لوکس</h2><p>از جواهرات چشم‌نواز تا طلای سرمایه‌ای؛ انتخابی فراتر از زمان.</p></div>
   <div class="photo-dots" id="luxuryDots"><button class="active" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button><button aria-label="اسلاید ۳"></button><button aria-label="اسلاید ۴"></button></div>
  </div>
  <div class="photo-side">
-  <div class="photo-tile"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="گردنبند طلایی"><span>جزئیاتِ ماندگار</span></div>
-  <div class="photo-tile"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85" alt="انگشتر طلایی"><span>درخششِ اصیل</span></div>
+  <div class="photo-tile"><img src="assets/necklace-2.webp.jpeg" alt="گردنبند طلایی"><span>جزئیاتِ ماندگار</span></div>
+  <div class="photo-tile"><img src="assets/ring-1.webp.jpeg" alt="انگشتر طلایی"><span>درخششِ اصیل</span></div>
  </div>
 </section>
 <section class="chart-first" aria-label="نمودار قیمت طلا"><div class="chart-head"><div><div class="eyebrow">GOLD MARKET CHART</div><h2>نمودار قیمت طلا</h2><p>نرخ لحظه‌ای طلای ۱۸ عیار در کنار نمودار نمایشی روند بازار</p></div><div><div class="chart-price" id="chartCurrent">در حال دریافت… <small style="font-size:12px">تومان</small></div><div style="font-size:10px;color:#a99e84">هر گرم · نرخ منبع عمومی</div></div></div><svg class="chart-svg" viewBox="0 0 900 250" role="img" aria-label="نمودار نمایشی روند قیمت طلا"><defs><linearGradient id="chartGoldFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b568" stop-opacity=".35"/><stop offset="1" stop-color="#d8b568" stop-opacity="0"/></linearGradient><linearGradient id="chartGoldStroke"><stop stop-color="#b98a39"/><stop offset="1" stop-color="#f3dda0"/></linearGradient></defs><g stroke="#8c6b31" stroke-opacity=".22" stroke-width="1"><path d="M20 40H880M20 90H880M20 140H880M20 190H880"/></g><path d="M20 184 C70 165 90 177 140 145 S210 160 260 118 S330 130 380 103 S450 122 500 83 S570 102 620 68 S690 80 740 49 S820 66 880 25 L880 220 L20 220Z" fill="url(#chartGoldFill)"/><path d="M20 184 C70 165 90 177 140 145 S210 160 260 118 S330 130 380 103 S450 122 500 83 S570 102 620 68 S690 80 740 49 S820 66 880 25" fill="none" stroke="url(#chartGoldStroke)" stroke-width="4" stroke-linecap="round"/><circle cx="880" cy="25" r="6" fill="#f3dda0" stroke="#d8b568" stroke-width="3"/><g fill="#a99e84" font-size="12"><text x="20" y="242">ابتدای بازه</text><text x="450" y="242" text-anchor="middle">روند نمایشی</text><text x="880" y="242" text-anchor="end">اکنون</text></g></svg><div class="chart-products"><div><h3>محصولات</h3><p>کلکسیون انگشتر، گردنبند و دستبند را در صفحه اختصاصی ببینید.</p></div><a class="btn" href="products.html">ورود به صفحه محصولات ←</a></div><div style="color:#9e9278;font-size:9px;margin-top:8px">* نمودار فعلی صرفاً تصویرسازی نمایشی است؛ تاریخچه واقعی بازار هنوز به API متصل نشده است.</div></section><section class="market-showcase" aria-label="نمایشگر قیمت بازار"><div class="showcase-head"><div class="showcase-title"><div class="showcase-emblem">▥</div><div><h2>قیمت لحظه‌ای بازار طلا</h2><p>LIVE & PUBLIC MARKET DATA · AETERNIX GOLD</p></div></div><div class="live-badge"><i></i>نمایش داده بازار · با احتمال تأخیر</div></div><div class="market-table"><div class="market-list"><div class="market-row head"><span>دارایی / نرخ بازار</span><span style="text-align:right">قیمت</span><span style="text-align:left">تغییر</span></div><div class="market-row"><div class="market-name"><span class="market-icon">◉</span><span>طلای ۱۸ عیار <small style="display:block;color:#9e9278;font-size:9px">هر گرم</small></span></div><div class="market-value" id="board18">در حال دریافت…</div><div class="market-change" id="board18change">—</div></div><div class="market-row"><div class="market-name"><span class="market-icon">✧</span><span>طلای ۲۴ عیار <small style="display:block;color:#9e9278;font-size:9px">هر گرم</small></span></div><div class="market-value" id="board24">در حال دریافت…</div><div class="market-change" id="board24change">—</div></div><div class="market-row"><div class="market-name"><span class="market-icon">◈</span><span>مثقال طلا</span></div><div class="market-value" id="boardMesghal">در حال دریافت…</div><div class="market-change" id="boardMesghalchange">—</div></div><div class="market-row"><div class="market-name"><span class="market-icon">＄</span><span>دلار آزاد</span></div><div class="market-value" id="boardUsd">در حال دریافت…</div><div class="market-change" id="boardUsdchange">—</div></div><div class="market-row"><div class="market-name"><span class="market-icon">◌</span><span>سکه امامی</span></div><div class="market-value" id="boardEmami">در حال دریافت…</div><div class="market-change" id="boardEmamichange">—</div></div><div class="market-row"><div class="market-name"><span class="market-icon">◍</span><span>ربع سکه</span></div><div class="market-value" id="boardQuarter">در حال دریافت…</div><div class="market-change" id="boardQuarterchange">—</div></div></div><aside class="showcase-side"><div class="jewel">♢</div><h3>کلکسیون جدید</h3><p>زیبایی را با نگاهی تازه کشف کنید.</p><a href="products.html">مشاهده کلکسیون ←</a></aside></div><div class="showcase-foot"><span>♧ <b>داده عمومی</b> · با زمان منبع</span><span>⚡ <b>به‌روزرسانی خودکار</b> · تلاش دوره‌ای</span><span>♙ <b>ویترین مفهومی</b> · نه نرخ قطعی معامله</span></div></section>
