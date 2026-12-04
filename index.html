@@ -244,8 +244,9 @@ header{background:#080806d9;border-bottom:1px solid #c9a45b38;box-shadow:0 12px 
   <div class="slide active"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1800&q=90" alt="ویترین لوکس طلا و جواهر"></div>
   <div class="slide"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1800&q=90" alt="شمش‌های طلای خالص"></div>
   <div class="slide"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=90" alt="زیورآلات طلایی لوکس"></div>
+  <div class="slide"><img src="https://teegunvault.com/cdn/shop/files/9400765C-36E9-44EB-80AF-95B7595A7626.png?v=1697065614&width=1445" alt="دزرت ایگل با روکش طلایی، تصویر نمایشی کلکسیونی"></div>
   <div class="photo-copy"><small>AETERNIX GOLD • THE LUXURY EDIT</small><h2 id="luxurySlideTitle">هنرِ درخشش، در قابِ لوکس</h2><p>از جواهرات چشم‌نواز تا طلای سرمایه‌ای؛ انتخابی فراتر از زمان.</p></div>
-  <div class="photo-dots" id="luxuryDots"><button class="active" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button><button aria-label="اسلاید ۳"></button></div>
+  <div class="photo-dots" id="luxuryDots"><button class="active" aria-label="اسلاید ۱"></button><button aria-label="اسلاید ۲"></button><button aria-label="اسلاید ۳"></button><button aria-label="اسلاید ۴"></button></div>
  </div>
  <div class="photo-side">
   <div class="photo-tile"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="گردنبند طلایی"><span>جزئیاتِ ماندگار</span></div>
@@ -395,6 +396,6 @@ window.addEventListener('scroll',()=>{scrollY=window.scrollY||0;document.querySe
 </script>
 
 <script>
-(()=>{const root=document.getElementById('luxurySlider');if(!root)return;const slides=[...root.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#luxuryDots button')],title=document.getElementById('luxurySlideTitle'),titles=['هنرِ درخشش، در قابِ لوکس','طلای ناب؛ شکوهی ماندگار','جواهراتی برای لحظه‌های خاص'];let index=0;function show(n){index=n;slides.forEach((x,i)=>x.classList.toggle('active',i===n));dots.forEach((x,i)=>x.classList.toggle('active',i===n));title.textContent=titles[n]}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));setInterval(()=>show((index+1)%slides.length),4800)})();
+(()=>{const root=document.getElementById('luxurySlider');if(!root)return;const slides=[...root.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#luxuryDots button')],title=document.getElementById('luxurySlideTitle'),titles=['هنرِ درخشش، در قابِ لوکس','طلای ناب؛ شکوهی ماندگار','جواهراتی برای لحظه‌های خاص','دزرت ایگل طلایی؛ یک اثر کلکسیونی'];let index=0;function show(n){index=n;slides.forEach((x,i)=>x.classList.toggle('active',i===n));dots.forEach((x,i)=>x.classList.toggle('active',i===n));title.textContent=titles[n]}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));setInterval(()=>show((index+1)%slides.length),4800)})();
 </script>
 </body></html>
