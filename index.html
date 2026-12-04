@@ -71,12 +71,12 @@ img,svg,canvas{max-width:100%}
 }
 
 /* AETERNIX GOLD concierge chat */
-.chat-launch{position:fixed;left:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;border:1px solid #f3dda0;background:radial-gradient(circle at 30% 25%,#f8e6ae,#a77b36 72%);color:#17130a;font-size:27px;box-shadow:0 8px 30px #d8b56855,0 0 0 5px #d8b56818;display:grid;place-items:center;transition:.25s}
-.chat-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 38px #d8b56877}
+.chat-launch{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:90;width:62px;height:62px;border-radius:50%;border:1px solid #f3dda0;background:radial-gradient(circle at 30% 25%,#f8e6ae,#a77b36 72%);color:#17130a;font-size:27px;box-shadow:0 8px 30px #d8b56855,0 0 0 5px #d8b56818;display:grid;place-items:center;transition:.25s}
+.chat-launch:hover{transform:translateY(calc(-50% - 4px)) scale(1.04);box-shadow:0 12px 38px #d8b56877}
 .chat-launch .chat-dot{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#79bc8b;border:2px solid #10110e}
-.chat-panel{position:fixed;left:22px;bottom:96px;width:min(380px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));z-index:91;display:none;flex-direction:column;overflow:hidden;border:1px solid #c9a45b;border-radius:16px;background:linear-gradient(155deg,#19170f,#090b09 55%);box-shadow:0 24px 80px #000d,0 0 0 3px #8c6b3128,inset 0 1px #fff2c033}
+.chat-panel{position:fixed;left:96px;top:50%;transform:translateY(-50%);width:min(380px,calc(100vw - 125px));height:min(570px,calc(100dvh - 125px));z-index:91;display:none;flex-direction:column;overflow:hidden;border:1px solid #c9a45b;border-radius:16px;background:linear-gradient(155deg,#19170f,#090b09 55%);box-shadow:0 24px 80px #000d,0 0 0 3px #8c6b3128,inset 0 1px #fff2c033}
 .chat-panel.open{display:flex;animation:chatIn .22s ease-out}
-@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes chatIn{from{opacity:0;transform:translateY(calc(-50% + 12px)) scale(.98)}to{opacity:1;transform:translateY(-50%)}}
 .chat-head{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid #594525;background:linear-gradient(110deg,#292113,#11120e)}
 .chat-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid #e4c77f;color:#f3dda0;font-size:21px;background:radial-gradient(circle,#62491f,#111)}
 .chat-head strong{display:block;color:#f3dda0;font-size:13px}.chat-head small{color:#a99e84;font-size:10px}
@@ -93,7 +93,7 @@ img,svg,canvas{max-width:100%}
 .chat-compose input:focus{border-color:#d8b568}
 .chat-send{width:42px;border:0;border-radius:9px;background:linear-gradient(135deg,#f0d894,#b68b43);color:#17130a;font-size:18px;font-weight:bold}
 .chat-disclaimer{text-align:center;color:#8f876f;font-size:9px;padding:0 10px 8px;background:#0c0e0b}
-@media(max-width:560px){.chat-launch{left:15px;bottom:16px;width:56px;height:56px}.chat-panel{left:10px;bottom:82px;width:calc(100vw - 20px);height:min(590px,calc(100dvh - 100px))}}
+@media(max-width:560px){.chat-launch{left:12px;top:50%;width:54px;height:54px}.chat-panel{left:76px;top:50%;width:calc(100vw - 88px);height:min(590px,calc(100dvh - 30px))}}
 </style>
 </head>
 <body>
