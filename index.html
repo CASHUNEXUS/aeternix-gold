@@ -340,8 +340,8 @@ async function loadMarketPrices(){
    else records=Array.isArray(payload?.data)?payload.data:(Array.isArray(payload?.data?.items)?payload.data.items:Object.values(payload?.data?.categories||{}).flat());
    const findRate=id=>records.find(x=>(source.shape==='iran'?x.symbol:x.id)===id);
    const rates={gold18:findRate(source.map.gold18),gold24:findRate(source.map.gold24),mesghal:findRate(source.map.mesghal),usd:findRate(source.map.usd),emami:findRate(source.map.emami),quarter:findRate(source.map.quarter)};
-   const g18=rates.gold18;
-   if(!g18||!Number.isFinite(Number(g18.price))||Number(g18.price)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
+   const g18=rates.gold18;const rateNum=item=>Number(String(item?.price??'').replace(/[\\s,٬]/g,''));
+   if(!g18||!Number.isFinite(rateNum(g18))||rateNum(g18)<=0)throw new Error('طلای ۱۸ عیار در پاسخ '+source.name+' موجود نیست');
    const pct=item=>Number(item?.change_pct||0);
    const stamp=source.shape==='tgju'?(g18.updated_utc||payload?.date||''):(source.shape==='nerkhara'?(g18.updated_utc||payload.generated_utc):(g18.timestamp_jalali||g18.timestamp_tehran||payload?.data?.generated_at_jalali));
    rate18=rateNum(g18);
