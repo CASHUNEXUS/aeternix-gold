@@ -548,7 +548,25 @@ header{background:rgba(250,247,240,.76)!important;border:0!important;box-shadow:
 .chat-launch{background:#a98a5e!important;color:#fff!important}
 .footer{background:transparent!important;border:0!important;color:#807362!important}
 @media(max-width:700px){.product{min-height:330px!important}.product-info{padding:15px!important}.product-info h3{font-size:17px!important}.product-estimate{font-size:15px!important}}
-</style></head>
+</style>
+<style id="aeternix-live-gold-weight-and-editorial-images">
+/* Live weight-based gold estimates for boutique product cards */
+.b-weight{font-size:11px;color:#8b7d6a;margin:5px 0 2px}
+.b-weight strong{color:#806037;font-weight:700}
+.b-price{display:block;color:#9b702f;font-size:14px;margin:2px 0 9px;direction:rtl}
+.b-price small{display:block;font-size:9px;font-weight:400;color:#938674;margin-top:2px}
+.b-price.waiting{font-size:11px;color:#8d806e;font-weight:400}
+/* New editorial jewellery photography: warm ivory, champagne gold, quiet luxury */
+.hero{background-image:linear-gradient(90deg,rgba(250,246,238,.96) 0%,rgba(250,246,238,.83) 43%,rgba(250,246,238,.12) 100%),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2000&q=88')!important;background-position:center 48%!important;background-size:cover!important}
+.photo-main .slide:first-child img{content:url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1600&q=88')!important}
+.photo-side .photo-tile:first-child img{content:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=88')!important}
+.photo-side .photo-tile:last-child img{content:url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=88')!important}
+.cta{background:linear-gradient(90deg,rgba(34,25,17,.88),rgba(34,25,17,.62)),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=88') center 48%/cover!important;color:#fff8e9!important;border-color:#b9955d!important}
+.cta h2,.cta p{color:#fff8e9!important}
+@media(max-width:720px){.hero{background-position:58% center!important}.hero:after{background:linear-gradient(90deg,rgba(250,246,238,.86),rgba(250,246,238,.52))!important}.cta{background-position:60% center!important}}
+</style>
+
+</head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
 <div class="gold-ambience" aria-hidden="true">
@@ -571,14 +589,14 @@ header{background:rgba(250,247,240,.76)!important;border:0!important;box-shadow:
  <div class="boutique-content">
   <div class="boutique-toolbar"><span>منتخب‌های AETERNIX</span><div><select id="boutiqueSort"><option value="featured">منتخب</option><option value="new">جدیدترین</option><option value="low">قیمت: کم به زیاد</option><option value="high">قیمت: زیاد به کم</option></select></div></div>
   <div class="boutique-grid" id="boutiqueGrid">
-   <article class="boutique-card" data-cat="necklace" data-price="18900000" data-name="گردنبند مروارید آریا"><button class="heart" aria-label="علاقه‌مندی">♡</button><img src="assets/necklace-1.webp" alt="گردنبند مروارید آریا"><div class="b-info"><h4>گردنبند مروارید آریا</h4><b>۱۸,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="ring" data-price="12900000" data-name="انگشتر طلایی آوید"><button class="heart">♡</button><img src="assets/ring-1.webp.jpeg" alt="انگشتر طلایی آوید"><div class="b-info"><h4>انگشتر طلایی آوید</h4><b>۱۲,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="bracelet" data-price="15900000" data-name="دستبند نگین‌دار"><button class="heart">♡</button><img src="assets/bracelet-1.webp.jpg" alt="دستبند نگین‌دار"><div class="b-info"><h4>دستبند نگین‌دار</h4><b>۱۵,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="necklace" data-price="22900000" data-name="گردنبند کلاسیک"><button class="heart">♡</button><img src="assets/necklace-2.webp.jpeg" alt="گردنبند کلاسیک"><div class="b-info"><h4>گردنبند کلاسیک</h4><b>۲۲,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="ring" data-price="9800000" data-name="انگشتر ظریف"><button class="heart">♡</button><img src="assets/ring-2.webp.jpg" alt="انگشتر ظریف"><div class="b-info"><h4>انگشتر ظریف</h4><b>۹,۸۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="bracelet" data-price="17900000" data-name="دستبند کلاسیک"><button class="heart">♡</button><img src="assets/bracelet-2.webp.jpg" alt="دستبند کلاسیک"><div class="b-info"><h4>دستبند کلاسیک</h4><b>۱۷,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="set" data-price="32900000" data-name="نیم‌ست درخشان"><button class="heart">♡</button><img src="assets/maison-boutique-interior.webp" alt="ویترین نیم‌ست درخشان"><div class="b-info"><h4>نیم‌ست درخشان</h4><b>۳۲,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
-   <article class="boutique-card" data-cat="necklace" data-price="24900000" data-name="گردنبند گل الماس"><button class="heart">♡</button><img src="assets/necklace-1.webp" alt="گردنبند گل الماس"><div class="b-info"><h4>گردنبند گل الماس</h4><b>۲۴,۹۰۰,۰۰۰ تومان</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="necklace" data-price="18900000" data-name="گردنبند مروارید آریا" data-weight="4.0"><button class="heart" aria-label="علاقه‌مندی">♡</button><img src="assets/necklace-1.webp" alt="گردنبند مروارید آریا"><div class="b-info"><h4>گردنبند مروارید آریا</h4><div class="b-weight">وزن تقریبی: <strong>4.0</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="ring" data-price="12900000" data-name="انگشتر طلایی آوید" data-weight="2.8"><button class="heart">♡</button><img src="assets/ring-1.webp.jpeg" alt="انگشتر طلایی آوید"><div class="b-info"><h4>انگشتر طلایی آوید</h4><div class="b-weight">وزن تقریبی: <strong>2.8</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="bracelet" data-price="15900000" data-name="دستبند نگین‌دار" data-weight="3.5"><button class="heart">♡</button><img src="assets/bracelet-1.webp.jpg" alt="دستبند نگین‌دار"><div class="b-info"><h4>دستبند نگین‌دار</h4><div class="b-weight">وزن تقریبی: <strong>3.5</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="necklace" data-price="22900000" data-name="گردنبند کلاسیک" data-weight="5.2"><button class="heart">♡</button><img src="assets/necklace-2.webp.jpeg" alt="گردنبند کلاسیک"><div class="b-info"><h4>گردنبند کلاسیک</h4><div class="b-weight">وزن تقریبی: <strong>5.2</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="ring" data-price="9800000" data-name="انگشتر ظریف" data-weight="2.1"><button class="heart">♡</button><img src="assets/ring-2.webp.jpg" alt="انگشتر ظریف"><div class="b-info"><h4>انگشتر ظریف</h4><div class="b-weight">وزن تقریبی: <strong>2.1</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="bracelet" data-price="17900000" data-name="دستبند کلاسیک" data-weight="4.3"><button class="heart">♡</button><img src="assets/bracelet-2.webp.jpg" alt="دستبند کلاسیک"><div class="b-info"><h4>دستبند کلاسیک</h4><div class="b-weight">وزن تقریبی: <strong>4.3</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="set" data-price="32900000" data-name="نیم‌ست درخشان" data-weight="7.0"><button class="heart">♡</button><img src="assets/maison-boutique-interior.webp" alt="ویترین نیم‌ست درخشان"><div class="b-info"><h4>نیم‌ست درخشان</h4><div class="b-weight">وزن تقریبی: <strong>7.0</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
+   <article class="boutique-card" data-cat="necklace" data-price="24900000" data-name="گردنبند گل الماس" data-weight="4.6"><button class="heart">♡</button><img src="assets/necklace-1.webp" alt="گردنبند گل الماس"><div class="b-info"><h4>گردنبند گل الماس</h4><div class="b-weight">وزن تقریبی: <strong>4.6</strong> گرم</div><b class="b-price">در انتظار نرخ طلا…</b><button class="quick-view">◉ مشاهده سریع</button></div></article>
   </div>
  </div>
 </section>
@@ -630,6 +648,22 @@ function updateProductEstimates(){
   if(!priceEl)return;
   if(rate18>0&&weight>0){priceEl.classList.remove('is-waiting');priceEl.innerHTML=Math.round(weight*rate18).toLocaleString('fa-IR')+' تومان <small>برآورد ارزش طلای خام · بدون اجرت، سود و مالیات</small>';}
   else{priceEl.classList.add('is-waiting');priceEl.textContent='در انتظار نرخ معتبر طلا…';}
+ });
+ updateBoutiquePrices();
+}
+function updateBoutiquePrices(){
+ document.querySelectorAll('.boutique-card[data-weight]').forEach(card=>{
+  const weight=Number(card.dataset.weight||0),priceEl=card.querySelector('.b-price');
+  if(!priceEl||!(weight>0))return;
+  if(rate18>0){
+   const estimate=Math.round(weight*rate18);
+   priceEl.classList.remove('waiting');
+   priceEl.innerHTML=estimate.toLocaleString('fa-IR')+' تومان <small>'+weight.toLocaleString('fa-IR',{maximumFractionDigits:2})+' گرم × نرخ هر گرم طلای ۱۸ عیار</small>';
+   card.dataset.price=String(estimate);
+  }else{
+   priceEl.classList.add('waiting');
+   priceEl.textContent='در انتظار دریافت نرخ معتبر طلا…';
+  }
  });
 }
 function calculate(){if(!(rate18>0)){document.getElementById('total').textContent='در انتظار نرخ معتبر';document.getElementById('breakdown').textContent='اتصال منبع قیمت هنوز برقرار نشده است';return;}const w=Math.max(0,Number(document.getElementById('weight').value)||0),k=Number(document.getElementById('karat').value),wage=Math.max(0,Number(document.getElementById('wage').value)||0),profit=Math.max(0,Number(document.getElementById('profit').value)||0),tax=Math.max(0,Number(document.getElementById('tax').value)||0);const base=w*rate18*(k/18),making=base*wage/100,profitVal=(base+making)*profit/100,taxVal=(making+profitVal)*tax/100,total=base+making+profitVal+taxVal;document.getElementById('total').textContent=fmt(total)+' تومان';document.getElementById('breakdown').textContent='اصل طلا '+fmt(base)+' + اجرت، سود و مالیات نمونه';}
